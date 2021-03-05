@@ -10,4 +10,5 @@ Welcome to the bdata wiki! This documentation covers the usage and functionality
 * [`life`](https://github.com/dfujim/bdata/wiki/life) [`mdict` object]: dictionary of probe lifetimes. 
 
 [bfit]: https://github.com/dfujim/bfit
+[MUD]: https://cmms.triumf.ca/mud/
 
