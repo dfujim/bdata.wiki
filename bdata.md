@@ -45,4 +45,28 @@ Note that this second-level attribute search is slower than regular access.
 [archive]: https://cmms.triumf.ca/mud/runSel.html
 [source]: https://github.com/dfujim/bdata/blob/master/bdata/bdata.py
 [MUD]: https://cmms.triumf.ca/mud/
-[`mdata`]: https://github.com/dfujim/mudpy#mdata
+[`mdata`]: https://github.com/dfujim/mudpy/wiki/mdata
+
+## Adding missing information
+
+The dictionaries `ppg`, `camp`, and `hist` all have a `set(key, **kwargs)` function for adding new information to the bdata object. 
+
+Example: 
+
+```python
+data.ppg.set('dwelltime', mean=10)
+```
+
+the set value is then 
+
+```
+ description: ''
+        high: nan
+   id_number: -1
+         low: nan
+        mean: 10
+        skew: nan
+         std: nan
+       title: ''
+       units: ''
+```
