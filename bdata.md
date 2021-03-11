@@ -27,11 +27,7 @@ b = bdata(0, filename='filename.msr') # read file from local memory, run number 
 | [`get_deadtime(self, dt=1e-9, c=1, return_minuit=False, fixed='c')`](https://github.com/dfujim/bdata/blob/3197c29ab5a9a0290fa0ecee50cd5fe0c8ae538e/bdata/bdata.py#L1655-L1673) | Get deadtime estimate in s, scaling factor, or chi2 |
 | [`get_pulse_s()`](https://github.com/dfujim/bdata/blob/c5ec55c82b2380c538fbf615722bf08d8f4116c6/bdata/bdata.py#L1724-L1725) | Get beam pulse duration in s |
 
-## Misc Features
-
-In addition to those provided by [`mdata`].
-
-### Special Rules For Attributes
+## Special Rules For Attributes
 
    If an attribute is not found in bdata, it will look for the 
    attribute in the mdict objects in the order: 
