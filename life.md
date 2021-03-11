@@ -1,4 +1,4 @@
-[[source](https://github.com/dfujim/bdata/blob/d7c1e2f9866dcc908756a272e36ad4e7d5028b38/bdata/bdata.py#L1790-L1843)]
+[[source](https://github.com/dfujim/bdata/blob/master/bdata/life.py]
 
 A dictionary (`mdict`) of probe lifetimes. 
 
