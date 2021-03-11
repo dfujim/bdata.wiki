@@ -1,6 +1,6 @@
-[[source](https://github.com/dfujim/bdata/blob/master/bdata/life.py]
+[[source](https://github.com/dfujim/bdata/blob/master/bdata/life.py)]
 
-A dictionary (`mdict`) of probe lifetimes. 
+A dictionary [`mdict`](https://github.com/dfujim/mudpy/wiki/containers.mdict) of probe lifetimes. 
 
 Example:
 
