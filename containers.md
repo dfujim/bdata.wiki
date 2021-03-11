@@ -1,6 +1,6 @@
 [[source](https://github.com/dfujim/bdata/blob/master/bdata/containers.py)]
 
-Defines two new classes `vdict` and `hdict` with the function `set` which allows one to set new entries easily. 
+Defines two new classes `vdict` and `hdict` with the function `set` which allows one to set new entries easily, inheriting from [`mdict`](https://github.com/dfujim/mudpy/wiki/containers.mdict). 
 
 ```python
 def set(key, **kwargs)
