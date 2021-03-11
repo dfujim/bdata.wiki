@@ -4,12 +4,13 @@ Welcome to the bdata wiki! This documentation covers the usage and functionality
 * [Asymmetry calculation details](Asymmetry-calculation) ([bfit] wiki)
 
 ### Objects References
-* [`bdata`](bdata) [object]: access β-NMR and β-NQR [MUD] files
-* [`bjoined`](bjoined) [object]: append `bdata` objects
-* [`bmerged`](bmerged) [object]: combine `bdata` objects
-* [`life`](life) [`mdict` object]: dictionary of probe lifetimes. 
-* [`containers`](https://github.com/dfujim/bdata/wiki/containers) [module]: specially defined `mdict` objects with set function. 
+* [`bdata`] [object]: access β-NMR and β-NQR [MUD] files
+* [`bjoined`](bjoined) [object]: append [`bdata`] objects
+* [`bmerged`](bmerged) [object]: combine [`bdata`] objects
+* [`life`](life) [[`mdict`] object]: dictionary of probe lifetimes. 
+* [`containers`](https://github.com/dfujim/bdata/wiki/containers) [module]: specially defined [`mdict`] objects with set function. 
 
 [bfit]: https://github.com/dfujim/bfit
 [MUD]: https://cmms.triumf.ca/mud/
-
+[`mdict`]: https://github.com/dfujim/mudpy/wiki/containers.mdict
+[`bdata`]: bdata
