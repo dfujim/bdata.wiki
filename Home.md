@@ -9,6 +9,7 @@ Welcome to the bdata wiki! This documentation covers the usage and functionality
 * [`bmerged`](bmerged) [object]: combine [`bdata`] objects
 * [`life`](life) [[`mdict`] object]: dictionary of probe lifetimes. 
 * [`containers`](https://github.com/dfujim/bdata/wiki/containers) [module]: specially defined [`mdict`] objects with set function. 
+* [`exceptions`](https://github.com/dfujim/bdata/wiki/exceptions) [module]: custom exceptions and warnings for common issues 
 
 [bfit]: https://github.com/dfujim/bfit
 [MUD]: https://cmms.triumf.ca/mud/
