@@ -1,7 +1,7 @@
 Welcome to the bdata wiki! This documentation covers the usage and functionality the package and the objects it defines.  
 
 * [Installation and first startup](Installation-and-first-startup)
-* [Asymmetry calculation details](Asymmetry-calculation) ([bfit] wiki)
+* [Asymmetry calculation details](https://github.com/dfujim/bfit/wiki/Asymmetry-calculation) ([bfit] wiki)
 
 ### Objects References
 * [`bdata`] [object]: access β-NMR and β-NQR [MUD] files
