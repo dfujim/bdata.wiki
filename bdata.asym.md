@@ -78,7 +78,7 @@ All options can include a space deliminated list of bins or ranges of bins which
 | :-- | :-- | :-- |
 | `""` | `""` | dictionary of 2D numpy arrays keyed by `{"p", "n", "c", "freq"}` corresponding to the outputs of the `p`, `n`, and `c` options described in this table. Each dictionary entry is a tuple of the form `(val, err)`, other than `freq` which is an `np.ndarray` of the centers of the frequency bins. Default return state for unrecognized options. |
 | `raw` | `r` | same output as the `h` option described in this table. Results are not combined by frequency. |
-| `raw_scan` | `rs` | same output as the `r` option described in this table, but the dictionary values point to lists corresponding to each individual scan. |
+| `raw_split_scan` | `rs` | same output as the `r` option described in this table, but the dictionary values point to lists corresponding to each individual scan. |
 | `helicity`| `h` | dictionary 2D numpy arrays keyed by `{"p", "n", "freq"}` corresponding to the outputs of the `p` and `n` options described in this table. Each dictionary entry is a tuple of the form `(val, err)`, other than `freq` which is an `np.ndarray` of the centers of the frequency bins. | 
 | `positive` | `p` | 2D `np.ndarray` of `+` helicity state `[freq, val, err]`. |
 | `negative` | `n` | 2D `np.ndarray` of `-` helicity state `[freq, val, err]`. |
