@@ -181,7 +181,6 @@ where
 - `nTR` is the right counter tagged with !alphas (absence of), 
 - `nLR` is the right counter tagged with !alphas, 
 
-### deadtime
 ### scan_repair_options
 
 Value should be a `:`-deliminated string composed of the following options, of which all are optional. Ex: `10:omit:overcorrect`
