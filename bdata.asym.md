@@ -18,7 +18,24 @@ asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_re
 | [`deadtime`] | float | Detector deadtime used to correct counter values (s) |
 | [`scan_repair_options`] | string | Dictates treatment options for scans. Deliminate options with `:`. |
 
-## Status of data corrections
+## Asymmetry calculation details
+
+For the B-NMR spectrometer with detector histograms `F` (forward), and `B` (backward). The `+` and `-` signs indicate the sense of the polarization as determined by the laser helicity.
+
+| Calculation Type | Equation | 
+| :-- | :-- |
+| Single helicity | `(F-B)/(F+B)` |
+| Combined helicity | `(r-1)/(r+1)` where `r = sqrt( [(B+)(F-)] / [(F+)(B-)] )`|
+| Single counter | `(+ - -)/(+ + -)` for each F, B |
+| Alpha diffusion (NQR only) | `sum(AL0)/sum(L+R)`|
+| Alpha tagged (NQR only)| same as single helicity calculations but using only the tagged counters |
+| `2e` raw | calculated as in the single helicity method, for each frequency and time bin |
+| `2e` differences | Let `0` be the index of the center-most scan in time. Differences asymmetries are then calculated via `raw[i+1]-raw[i-1]`, where `raw` is as calculated in the above line. |
+| `2e` slopes | Take a weighted least squares fit to the two bins prior and the two bins after the center bin (in time). For each find the value of the asymmetry at the center time position. Take the difference: `post-prior`. |
+
+For the B-NQR spectrometer we make the substitutions of `F = R` and `B = L` in the above calculations for the right and left detectors respectively. 
+
+## Data corrections
 
 ### Mode 1 (TI)
 
@@ -51,8 +68,79 @@ asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_re
 
 ### option
 
+A string indicating what kind of output one desires. 
+
+**Mode 1 options**
+
+All options can include a space deliminated list of bins or ranges of bins which will be omitted. ex: "raw 1 2 5-20 3".
+
+| Input string | Input shorthand | Output description |
+| :-- | :-- | :-- |
+| `""` | `""` | dictionary of 2D numpy arrays keyed by `{"p", "n", "c", "freq"}` corresponding to the outputs of the `p`, `n`, and `c` options described in this table. Each dictionary entry is a tuple of the form `(val, err)`, other than `freq` which is an `np.ndarray` of the centers of the frequency bins. Default return state for unrecognized options. |
+| `raw` | `r` | same output as the `h` option described in this table. Results are not combined by frequency. |
+| `raw_scan` | `rs` | same output as the `r` option described in this table, but the dictionary values point to lists corresponding to each individual scan. |
+| `helicity`| `h` | dictionary 2D numpy arrays keyed by `{"p", "n", "freq"}` corresponding to the outputs of the `p` and `n` options described in this table. Each dictionary entry is a tuple of the form `(val, err)`, other than `freq` which is an `np.ndarray` of the centers of the frequency bins. | 
+| `positive` | `p` | 2D `np.ndarray` of `+` helicity state `[freq, val, err]`. |
+| `negative` | `n` | 2D `np.ndarray` of `-` helicity state `[freq, val, err]`. |
+| `forward` | `f` | 2D `np.ndarray` of forward counter `[freq, val, err]`. |
+| `backward` | `b` | 2D `np.ndarray` of backward counter `[freq, val, err]`. |
+| `left` | `l` | 2D `np.ndarray` of left counter `[freq, val, err]`. |
+| `right` | `r` | 2D `np.ndarray` of right counter `[freq, val, err]`. |
+| `combined` | `c` | 2D `np.ndarray` of 4-counter combined asymmetry `[freq, val, err]`. |
+
+**Mode 2 options**
+
+| Input string | Input shorthand | Output description |
+| :-- | :-- | :-- |
+| `""` | `""` | dictionary of 2D numpy arrays keyed by `{"p", "n", "c", "time_s"}` corresponding to the outputs of the `p`, `n`, and `c` options described in this table. Each dictionary entry is a tuple of the form `(val, err)`, other than `time_s` which is an `np.ndarray` of the center of the time bins. Default return state for unrecognized options. |
+| `helicity`| `h` | dictionary 2D numpy arrays keyed by `{"p", "n", "time_s"}` corresponding to the outputs of the `p` and `n` options described in this table. Each dictionary entry is a tuple of the form `(val, err)`, other than `time_s` which is an `np.ndarray` of the center of the time bins. | 
+| `positive` | `p` | 2D `np.ndarray` of `+` helicity state `[time_s, val, err]`. |
+| `negative` | `n` | 2D `np.ndarray` of `-` helicity state `[time_s, val, err]`. |
+| `forward` | `f` | 2D `np.ndarray` of forward counter `[time_s, val, err]`. |
+| `backward` | `b` | 2D `np.ndarray` of backward counter `[time_s, val, err]`. |
+| `left` | `l` | 2D `np.ndarray` of left counter `[time_s, val, err]`. |
+| `right` | `r` | 2D `np.ndarray` of right counter `[time_s, val, err]`. |
+| `combined` | `c` | 2D `np.ndarray` of 4-counter combined asymmetry `[time_s, val, err]`. |
+| `alpha_diffusion` | `ad` | 2D `np.ndarray` of alpha diffusion ratio `[time_s, val, err]`. Only in `2h` mode. |
+| `alpha_tagged` | `at` | dictionary of alpha tagged asymmetries. Each entry has the format of `[val, err]`. Keys: `time_s` (1D `np.ndarray` of times in seconds), `p_wiA`, `n_wiA`, `c_wiA` (coincident with alpha), `p_noA`, `n_noA`, `c_noA` (coincident with no alpha), `p_noT`, `n_noT`, `c_noT` (untagged). Only in `2h` mode. |
+            
+**Mode `2e` options**
+
+| Input string | Input shorthand | Output description |
+| :-- | :-- | :-- |
+| `slope_combined` | `sc` | get slope combined helicity states as tuple `(freq, val, err)` |
+| `difference_combined` | `dc` | get difference combined helicity states as tuple `(freq, val, err)` |
+| `raw_combined` | `rc` | get uncombined helicity states as tuple `(freq, time, val, err)` |
+
+If no options, returns a dictionary with the keys: 
+
+| Key | Value |
+| :-- | :-- |
+| `dif_p` | `[val, err][frequency]` of pos. helicity asymmetry. |
+| `dif_n` | `[ve][f]` of negative helicity asymmetry. |
+| `dif_c` | `[ve][f]` of combined helicity asymmetry. |
+| `raw_p` | `[ve][f][time]` raw asymmetries of each time bin. Pos hel. |
+| `raw_n` | `[ve][f][t]` negative helicity. |
+| `raw_c` | `[ve][f][t]` combined helicity. |
+| `freq`  | `[f]` frequency values. |
+| `time`  | `[t]` time bin values. |
+| `sl_p`  | `[ve][f]` pos. hel. of asymmetry calcuated through slopes of pre and post middle time bin. Slope method only for >= 5 time bins, corresponds to >= 3 RF on delays. |
+| `sl_n`  | `[ve][f]` negative helicity. |
+| `sl_c`  | `[ve][f]` combined helicity. |
+
 ### omit
+
+String input denoting which bins (array index) to omit from the asymmetry calculation. One can input single bins (ex: `10`) or ranges of bins which will also exclude both end points inclusively (ex: `10-20`).
+
+Examples: 
+
+- `1 2 3 30-50`
+- `1, 4, 55-134` 
+
 ### rebin
+
+Integer input `N`. Average the asymmetry in groups of `N` bins. 
+
 ### hist_select
 
 If we wished to do a simple asymmetry calculation in the form of 
@@ -104,154 +192,6 @@ Value should be a `:`-deliminated string composed of the following options, of w
 | `omit` | Add this keyword to exclude the last scan in the series, if it is incomplete. Default: include all scans |
 | `overcorrect` | Add this keyword to include an over-correction factor to the baseline slopes in order to ensure that the final scan-combined asymmetry has a flat baseline. Default: flatten on a scan-by-scan basis. Requires and integer option to estimate the baseline slope from. |
 | `scan_sum` or `scan_mean` | Dictate how scans are combined. Functions are applied to the raw counts, not the asymmetry. Default: `scan_sum` |
-
-                                  
-                                            
-        Asymmetry calculation outline (with default detectors) ---------------
-        
-            Split helicity      (NMR): (F-B)/(F+B) for each
-            Combined helicity   (NMR): (r-1)/(r+1)
-                where r = sqrt([(B+)(F-)]/[(F+)(B-)])
-            Split counter       (NMR): (+ - -)/(+ + -) for each F, B
-            
-            
-            
-            Split helicity      (NQR): (R-L)/(R+L) for each
-            Combined helicity   (NQR): (r-1)/(r+1)
-                where r = sqrt([(L+)(R-)]/[(R+)(L-)])
-            Split counter       (NMR): (+ - -)/(+ + -) for each R, L
-            
-            Alpha diffusion     (NQR) sum(AL0)/sum(L+R)
-            Alpha tagged        (NQR) same as NQR, but using the tagged counters
-            
-        Histogram Selection ---------------------------------------------------
-        
-            
-                                          
-        Status of Data Corrections --------------------------------------------
-            MODE 2 (TD): 
-                Removes prebeam bins. 
-                Provides the option of deadtime correction. Set to zero to disable.
-                Rebinning: 
-                    returned time is average time over rebin range
-                    returned asym is weighted mean
-                
-            MODE 1 (TI): 
-                Allows manual removal of unwanted bins. 
-                Provides the option of deadtime correction. Set to zero to disable.
-                Baseline correction:
-                    Fit the baseline on a scan-by-scan basis with a linear line 
-                    and subtract from the data to flatten. Add back the 
-                    baseline average pre-flatten to keep baseline value 
-                    approximately the same. Requires removal of incomplete scans
-                Remove incomplete scans. 
-                Scan Combination:
-                    Multiscans are considered as a single scan with long 
-                    integration time. Histogram bins are summed according to 
-                    their frequency bin, errors are Poissonian.
-                    
-                    In the case of split counter asymmetries, we take the mean
-                    of the non-zero counts in each bin, with errors treated still
-                    as Possionian.
-             
-            2E: 
-                Prebeam bin removal. 
-                Postbeam bin removal. Assumes beamoff time is 0. 
-                Splits saved 1D histograms into 2D.
-                Deadtime corrections are not yet available for this mode. 
-                
-                Asymmetry calculations: 
-                    raw: calculated through differences method (as described in 
-                        the asymmetry calculation outline)
-                    dif: let 0 be the index of the centermost scan in time. dif 
-                        asymmetries are then calculated via raw[i+1]-raw[i-1], 
-                        where "raw" is as calculated in the above line, for each 
-                        of the three types: +, -, combined 
-                    sl: take a weighted least squares fit to the two bins prior 
-                        and the two bins after the center bin (in time). For 
-                        each find the value of the asymmetry at the center time 
-                        position. Take the difference: post-prior
-                    
-        Option List
-        
-            MODE 2 DESCRIPTIONS -----------------------------------------------
-            
-            "":     dictionary of 2D numpy arrays keyed by 
-                        {"p", "n", "c", "time_s"} for each helicity and combination 
-                        (val, err). Default return state for unrecognized options
-            "h":    dictionary 2D numpy arrays keyed by {"p", "n", "time_s"} for 
-                        each helicity (val, err).
-            "p":    2D np array of up helicity state [time_s, val, err].
-            "n":    2D np array of down helicity state [time_s, val, err].
-            "f":    2D np array of forward counter [time_s, val, err].
-            "b":    2D np array of backward counter [time_s, val, err].
-            "l":    2D np array of left counter [time_s, val, err].
-            "r":    2D np array of right counter [time_s, val, err].
-            "c":    2D np array of combined asymmetry [time_s, val, err].
-            "ad":   2D np array of alpha diffusion ratio [time_s, val, err].
-            "at":   dictionary of alpha tagged asymmetries key:[val, err]. 
-                    Keys:
-                        
-                        'time_s'               : 1D array of times in seconds   
-                        'p_wiA', 'n_wiA', 'c_wiA': coincident with alpha
-                        'p_noA', 'n_noA', 'c_noA': coincident with no alpha
-                        'p_noT', 'n_noT', 'c_noT': untagged
-                        
-                where p, n, c refer to pos helicity, neg helicity, combined 
-                helicity respectively. Only in 2h mode. 
-                        
-            
-            MODE 1 DESCRIPTIONS -----------------------------------------------
-            
-                all options can include a space deliminated list of bins or 
-                ranges of bins which will be omitted. ex: "raw 1 2 5-20 3"
-            
-            "":     dictionary of 2D numpy arrays keyed by {p, n, c, freq} for each 
-                        helicity and combination [val, err]. Default return state 
-                        for unrecognized options.
-            "r":    Dictionary of 2D numpy arrays keyed by {p, n} for each 
-                        helicity (val, err), but listed by bin, not combined by 
-                        frequency. 
-            "rs":   Dictionary of 2D numpy arrays keyed by {p, n} for each 
-                        helicity (val, err), but listed by bin, not combined by 
-                        frequency. Split into scans.
-            "h":    get unshifted +/- helicity scan-combined asymmetries as a 
-                        dictionary {'p':(val, err), 'n':(val, err), 'freq'}
-            "p":    get pos helicity states as tuple, combined by frequency 
-                        (freq, val, err)
-            "n":    similar to p but for negative helicity states
-            "f":    similar to p but for forward counter
-            "b":    similar to p but for backward counter
-            "l":    similar to p but for left counter
-            "r":    similar to p but for right counter
-            "c":    get combined helicity states as tuple (freq, val, err)
-            
-                        
-            2E DESCRIPTIONS ---------------------------------------------------
-            
-            "sc":   get slope combined helicity states as tuple (freq, val, err)
-            "dc":   get difference combined helicity states as tuple (freq, val, err)
-            "rc":   get raw combined helicity states as tuple (freq, time, val, err)
-            
-                If no options, returns a dictionary with the keys: 
-             
-            'dif_p':    [val, err][frequency] of pos. helicity asymmetry 
-            'dif_n':    [ve][f] of negative helicity asymmetry
-            'dif_c':    [ve][f] of combined helicity asymmetry
-            
-            'raw_p':    [ve][f][time] raw asymmetries of each time bin. Pos hel. 
-            'raw_n':    [ve][f][t] negative helicity.
-            'raw_c':    [ve][f][t] combined helicity
-            
-            'freq':     [f] frequency values
-            'time':     [t] time bin values
-                
-            'sl_p':     [ve][f] pos. hel. of asymmetry calcuated through slopes 
-                            of pre and post middle time bin. Slope method only 
-                            for >= 5 time bins, corresponds to >= 3 RF on delays
-            'sl_n':     [ve][f] negative helicity.
-            'sl_c':     [ve][f] combined helicity.
-        """
 
 [`option`]: https://github.com/dfujim/bdata/wiki/bdata.asym#option
 [`omit`]: https://github.com/dfujim/bdata/wiki/bdata.asym#omit
