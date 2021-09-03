@@ -22,7 +22,7 @@ b = bdata(filename='filename.msr')    # read file from local file
 
 | Signature | Description |
 | -------- | -------- |
-| [`asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_repair_options='')`](https://github.com/dfujim/bdata/blob/303fd8022b25ede527dacba627208f7e718c75d5/bdata/bdata.py#L1875-L2093) | Calculate asymmetry. |
+| [`asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_repair_options='')`](https://github.com/dfujim/bdata/wiki/bdata.asym) | Calculate asymmetry. |
 | [`get_deadtime(self, dt=1e-9, c=1, return_minuit=False, fixed='c')`](https://github.com/dfujim/bdata/blob/3197c29ab5a9a0290fa0ecee50cd5fe0c8ae538e/bdata/bdata.py#L1655-L1673) | Get deadtime estimate in s, scaling factor, or chi2 |
 | [`get_time(n=0, rebin=1)`](https://github.com/dfujim/bdata/blob/303fd8022b25ede527dacba627208f7e718c75d5/bdata/bdata.py#L2513-L2519) | Get time axis for mode 2 runs |
 
