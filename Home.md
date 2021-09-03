@@ -1,6 +1,6 @@
 Welcome to the bdata wiki! This documentation covers the usage and functionality the package and the objects it defines.  
 
-* [Installation and first startup](Installation-and-first-startup)
+* [Installation and first startup](https://github.com/dfujim/bfit/wiki/Installation-and-first-startup) (notes from [bfit])
 * [Asymmetry calculation details](https://github.com/dfujim/bfit/wiki/Asymmetry-calculation) ([bfit] wiki)
 
 ### Objects References
