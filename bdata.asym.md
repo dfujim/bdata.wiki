@@ -18,6 +18,35 @@ asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_re
 | [`deadtime`] | float | Detector deadtime used to correct counter values (s) |
 | [`scan_repair_options`] | string | Dictates treatment options for scans. Deliminate options with `:`. |
 
+## Status of data corrections
+
+### Mode 1 (TI)
+
+- Manual removal of unwanted bins. 
+- Provides the option of deadtime correction. Set to zero to disable.
+- Baseline correction
+    - Fit the baseline on a scan-by-scan basis with a linear line and subtract from the data to flatten. The mean of the subtracted linear function is added back to keep the average the same. 
+    - Requires removal of incomplete scans
+- Remove incomplete scans. 
+- Scan Combination:
+     - The run may be considered to be a single scan with long integration time. To this effect, the histogram bins are summed according to their frequency bin, and the errors are considered to be Poissonian.
+     - Otherwise, we take the mean of the non-zero counts in each bin, with errors treated still as Possionian.
+           
+### Mode 2 (TD)
+                
+- Automatically removes prebeam bins. 
+- Provides the option of deadtime correction. Set to zero to disable.
+- Rebinning: 
+    - returned time is average time over rebin range
+    - returned asymmetry is weighted mean
+               
+### `2e` Mode
+
+- Prebeam bin removal. 
+- Postbeam bin removal. Assumes beamoff time is 0. 
+- Splits saved 1D histograms into 2D.
+- Deadtime corrections are not yet available for this mode. 
+
 ## Input Description
 
 ### option
@@ -25,6 +54,45 @@ asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_re
 ### omit
 ### rebin
 ### hist_select
+
+If we wished to do a simple asymmetry calculation in the form of 
+
+```                                    
+(F-B)/(F+B)
+```
+            
+for each helicity, then we would set
+
+```python
+hist_select = 'F+, F-, B+, B-'
+```
+
+The pattern is 
+
+1. `counter 1, helicity 1`
+2. `counter 1, helicity 2`
+3. `counter 2, helicity 1`
+4. `counter 2, helicity 2`
+            
+For alpha diffusion calculations append the two alpha counters
+ 
+```python           
+hist_select = 'R+, R-, L+, L-, A+, A-
+```            
+
+For alpha tagged calculations do the following
+
+```python            
+hist_select = 'R+, R-, L+, L-, TR+, TR-, TL+, TL-, nTR+, nTR-, nTL+, nTL-'
+```
+
+where 
+
+- `TR` is the right counter tagged (coincident) with alphas, 
+- `TL` is the left  counter tagged with alphas, 
+- `nTR` is the right counter tagged with !alphas (absence of), 
+- `nLR` is the right counter tagged with !alphas, 
+
 ### deadtime
 ### scan_repair_options
 
@@ -58,28 +126,7 @@ Value should be a `:`-deliminated string composed of the following options, of w
             
         Histogram Selection ---------------------------------------------------
         
-            If we wished to do a simple asymmetry calculation in the form of 
-                                    
-                                    (F-B)/(F+B)
             
-            for each helicity, then 
-                                       |--|  |--|   paired counter location
-                        hist_select = 'F+, F-, B+, B-'
-                                        |-----|       paired helicities
-                                           |-----|
-            
-            for alpha diffusion calculations append the two alpha counters
-            
-                hist_select = 'R+, R-, L+, L-, A+, A-
-            
-            for alpha tagged calculations do the following
-            
-                hist_select = 'R+, R-, L+, L-, TR+, TR-, TL+, TL-, nTR+, nTR-, nTL+, nTL-'
-                    
-                where TR is the right counter tagged (coincident) with alphas, 
-                      TL is the left  counter tagged with alphas, 
-                     nTR is the right counter tagged with !alphas (absence of), 
-                     nLR is the right counter tagged with !alphas, 
                                           
         Status of Data Corrections --------------------------------------------
             MODE 2 (TD): 
