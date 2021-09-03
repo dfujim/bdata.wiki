@@ -14,8 +14,8 @@ asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_re
 | [`omit`] | string | Mode 1 bins to omit if space separated string in options is not feasible. |
 | [`rebin`] | int | Weighted average over this many bins to reduce array length by a factor of rebin. |
 | [`hist_select`] | string | string to specify which histograms get combined into making the asymmetry calculation. Deliminate with `,`, `;`, or ` `. |
-| [`nbm`] | boolean | If True, use neutral beam monitors in calculations. |
-| [`deadtime`] | float | Detector deadtime used to correct counter values (s) |
+| `nbm` | boolean | If True, use neutral beam monitors in calculations. |
+| `deadtime` | float | Detector deadtime used to correct counter values (s) |
 | [`scan_repair_options`] | string | Dictates treatment options for scans. Deliminate options with `:`. |
 
 ## Asymmetry calculation details
@@ -197,6 +197,4 @@ Value should be a `:`-deliminated string composed of the following options, of w
 [`omit`]: https://github.com/dfujim/bdata/wiki/bdata.asym#omit
 [`rebin`]: https://github.com/dfujim/bdata/wiki/bdata.asym#rebin
 [`hist_select`]: https://github.com/dfujim/bdata/wiki/bdata.asym#hist_select
-[`nbm`]: https://github.com/dfujim/bdata/wiki/bdata.asym#nbm
-[`deadtime`]: https://github.com/dfujim/bdata/wiki/bdata.asym#deadtime
 [`scan_repair_options`]: https://github.com/dfujim/bdata/wiki/bdata.asym#scan_repair_options
