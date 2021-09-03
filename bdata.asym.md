@@ -1,63 +1,43 @@
-This function controls how the asymmetry is calculated. 
+This function controls how the asymmetry is calculated. [[source](https://github.com/dfujim/bdata/blob/303fd8022b25ede527dacba627208f7e718c75d5/bdata/bdata.py#L1875-L2093)]
 
-Function signature: 
+## Function signature
 
 ```python
 asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_repair_options='')
 ```
 
-Usage description: 
+## Usage description
 
 | Input | Type | Description |
 |:-- |:-- |:-- |
-| `option` | string | Controls what kind of asymmetry is calculation. See below section for details. |
-| `option` | string | Controls what kind of asymmetry is calculation. See below section for details. |
-| `option` | string | Controls what kind of asymmetry is calculation. See below section for details. |
+| [`option`] | string | Controls what kind of asymmetry is calculation. |
+| [`omit`] | string | Mode 1 bins to omit if space separated string in options is not feasible. |
+| [`rebin`] | int | Weighted average over this many bins to reduce array length by a factor of rebin. |
+| [`hist_select`] | string | string to specify which histograms get combined into making the asymmetry calculation. Deliminate with `,`, `;`, or ` `. |
+| [`nbm`] | boolean | If True, use neutral beam monitors in calculations. |
+| [`deadtime`] | float | Detector deadtime used to correct counter values (s) |
+| [`scan_repair_options`] | string | Dictates treatment options for scans. Deliminate options with `:`. |
 
-            option:             see below for details
-            omit:               mode 1 bins to omit if space seperated string in 
-                                    options is not feasible. See options 
-                                    description below.
-            rebin:              Weighted average over 'rebin' bins to 
-                                    reduce array length by a factor of rebin. 
-            hist_select:        string to specify which histograms get combined 
-                                    into making the asymmetry calculation. 
-                                    Deliminate with [, ] or [;]. Histogram names 
-                                    cannot therefore contain either of these 
-                                    characters.
-            nbm:                if True, use neutral beams in calculations
-            deadtime:           detector deadtime used to correct counter values 
-                                (s)
-            scan_repair_options:string with format "%d:%s:%s"
-            
-                                dictates treatment options for scans. All values
-                                are optional and the order is irrelevant. 
-            
-                                possible ":"-deliminated values: 
-                                    
-                                    int:    use this many bins on either end of 
-                                            each scan to estimate the baseline 
-                                            slope on a scan-by-scan basis. Apply
-                                            baseline slope correction. 
-                                            default: don't correct the baseline
-                                    
-                                    'omit': add this optional keyword to exclude 
-                                            the last scan in the series, if 
-                                            incomplete
-                                            default: include all scans
-                                            
-                                    'overcorrect':add this optional keyword to 
-                                            include an overcorrection to the 
-                                            baseline slopes in order to ensure 
-                                            that the final scan-combined 
-                                            asymmetry has a flat baseline
-                                            default: flatten on a scan-by-scan 
-                                                     basis
-                                            
-                                    'scan_sum' or 'scan_mean': dictate how 
-                                            scans are combined. Functions are 
-                                            applied to raw counts, not asym. 
-                                            Default: scan_sum
+## Input Description
+
+### option
+
+### omit
+### rebin
+### hist_select
+### deadtime
+### scan_repair_options
+
+Value should be a `:`-deliminated string composed of the following options, of which all are optional. Ex: `10:omit:overcorrect`
+
+| Input Value | Description |
+| :-- | :-- |
+| An int | Use this many bins on either end of each scan to estimate the baseline slope on a scan-by-scan basis. Apply baseline slope correction. Default: don't correct the baseline |
+| `omit` | Add this keyword to exclude the last scan in the series, if it is incomplete. Default: include all scans |
+| `overcorrect` | Add this keyword to include an over-correction factor to the baseline slopes in order to ensure that the final scan-combined asymmetry has a flat baseline. Default: flatten on a scan-by-scan basis. Requires and integer option to estimate the baseline slope from. |
+| `scan_sum` or `scan_mean` | Dictate how scans are combined. Functions are applied to the raw counts, not the asymmetry. Default: `scan_sum` |
+
+                                  
                                             
         Asymmetry calculation outline (with default detectors) ---------------
         
@@ -225,3 +205,11 @@ Usage description:
             'sl_n':     [ve][f] negative helicity.
             'sl_c':     [ve][f] combined helicity.
         """
+
+[`option`]: https://github.com/dfujim/bdata/wiki/bdata.asym#option
+[`omit`]: https://github.com/dfujim/bdata/wiki/bdata.asym#omit
+[`rebin`]: https://github.com/dfujim/bdata/wiki/bdata.asym#rebin
+[`hist_select`]: https://github.com/dfujim/bdata/wiki/bdata.asym#hist_select
+[`nbm`]: https://github.com/dfujim/bdata/wiki/bdata.asym#nbm
+[`deadtime`]: https://github.com/dfujim/bdata/wiki/bdata.asym#deadtime
+[`scan_repair_options`]: https://github.com/dfujim/bdata/wiki/bdata.asym#scan_repair_options
