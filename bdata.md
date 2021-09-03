@@ -8,24 +8,31 @@ Inherits from [`mdata`].
 
 **Signature**: 
 
-`bdata(run_number, year=None, filename='')`
+`bdata(run_number=None, year=None, filename='')`
 
 Examples:
     
 ```python
 b = bdata(40001)                      # read run 40001 from the current year. 
 b = bdata(40001, year=2017)           # read run 40001 from year 2017.
-b = bdata(0, filename='filename.msr') # read file from local memory, run number unused 
+b = bdata(filename='filename.msr')    # read file from local file
 ```        
 
 **Functions**: 
 
 | Signature | Description |
 | -------- | -------- |
-| [`asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0)`](https://github.com/dfujim/bdata/blob/c5ec55c82b2380c538fbf615722bf08d8f4116c6/bdata/bdata.py#L1116-L1298) | Calculate asymmetry. |
-| [`beam_kev(get_error=False)`](https://github.com/dfujim/bdata/blob/c5ec55c82b2380c538fbf615722bf08d8f4116c6/bdata/bdata.py#L1634-L1640) | Get beam implantation energy in keV |
+| [`asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_repair_options='')`](https://github.com/dfujim/bdata/blob/303fd8022b25ede527dacba627208f7e718c75d5/bdata/bdata.py#L1875-L2093) | Calculate asymmetry. |
 | [`get_deadtime(self, dt=1e-9, c=1, return_minuit=False, fixed='c')`](https://github.com/dfujim/bdata/blob/3197c29ab5a9a0290fa0ecee50cd5fe0c8ae538e/bdata/bdata.py#L1655-L1673) | Get deadtime estimate in s, scaling factor, or chi2 |
-| [`get_pulse_s()`](https://github.com/dfujim/bdata/blob/c5ec55c82b2380c538fbf615722bf08d8f4116c6/bdata/bdata.py#L1724-L1725) | Get beam pulse duration in s |
+| [`get_time(n=0, rebin=1)`](https://github.com/dfujim/bdata/blob/303fd8022b25ede527dacba627208f7e718c75d5/bdata/bdata.py#L2513-L2519) | Get time axis for mode 2 runs |
+
+## Other Properties
+
+Some additional calculated properties not found in the raw MUD files: 
+
+- `beam_keV`: implantation energy in keV
+- `beam_keV_err`: implantation energy error in keV
+- `pulse_s`: Beam on pulse duration in seconds
 
 ## Special Rules For Attributes
 
