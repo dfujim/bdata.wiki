@@ -1,1 +1,4 @@
-Here is some documentation on how to maintain `bdata`
+Here is some documentation on how to maintain the `bdata` package
+
+* [Adding new CAMP/EPICS/PPG variables or devices](https://github.com/dfujim/bdata/wiki/Adding-dkeys)
+* [Adding new run modes](https://github.com/dfujim/bdata/wiki/Adding-run-modes)
