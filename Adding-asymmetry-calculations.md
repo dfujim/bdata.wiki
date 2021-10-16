@@ -1,7 +1,5 @@
 Edits are expected to take place in the [`bdata`](https://github.com/dfujim/bdata/blob/master/bdata/bdata.py) object. 
 
-## Setup Tasks
-
 ### Add alternate options for recognizing command
 
 Presumably if you're adding the new asymmetry command `awesome_asym_calculation`, you don't want to have to type that out each time. Users will more likely want to shorten it to something like `awe` or `aac` or something. The `option` dictionary in the `bdata` object definition is to make these alternate definitions and link them to your new command name. 
@@ -18,7 +16,7 @@ Presumably if you're adding the new asymmetry command `awesome_asym_calculation`
                 'at'                    :'alpha_tagged',
 
                 # add yours here, preferably in alphabetical order
-                'aac'                   :'awesome_asym_calculation',                
+                'aac'                   :'awesome_asym_calculation',
                 'awe'                   :'awesome_asym_calculation',
                 
                 # etc ...
@@ -37,5 +35,7 @@ The function `asym` is the main asymmetry calculator, so you'll need to add your
 
 The return value of `asym` should be a tuple of the format `(x, y, y_error)` in most cases. Please try to keep this consistent. Otherwise, the return value should be a `mdict` object with the format `key: (y, y_error)`. 
 
+### Add to the documentation
 
+Your new option needs to be documented so people know how to use it. The first place is in the docstring of the `asym` function in the `bdata` object. The second place is in [this wiki entry](https://github.com/dfujim/bdata/wiki/bdata.asym#input-description).
 
