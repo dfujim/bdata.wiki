@@ -1,4 +1,4 @@
-These instructions are for assigning new variables in the MUD file a common key. The main object to edit is to modify the `dkeys` dictionary in the [bdata object](https://github.com/dfujim/bdata/blob/master/bdata/bdata.py). Simply add key as 
+These instructions are for assigning new variables in the MUD file a common key. The main object to edit is to modify the `dkeys` dictionary in the [bdata](https://github.com/dfujim/bdata/blob/master/bdata/bdata.py). Simply add key as 
 
 ```python
 "variable title" : "new_key",
