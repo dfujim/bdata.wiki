@@ -1,6 +1,6 @@
 Edits are largely expected to take place in the [`bdata`](https://github.com/dfujim/bdata/blob/master/bdata/bdata.py) object. 
 
-## TI Mode Only
+## Tasks when adding a TI run mode 
 
 ### Add unit key
 
@@ -33,3 +33,15 @@ In the `_get_xhist` function, add an option for your new run mode. The option sh
         # get data
         return self.hist[xlabel].data
 ```
+
+## Tasks when adding a TD run mode 
+
+### Add run mode to slr switching
+
+In the `asym` function, there is an if statement to which you need to add your run mode to:
+
+```python
+# SLR -----------------------------------------------------------------
+if self.mode in ("20", '2h', "00"):
+```
+
