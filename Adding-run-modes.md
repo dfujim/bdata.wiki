@@ -13,6 +13,7 @@ mode1_dict = {  '1f': 'freq',
                 '1w': 'xpar',
                 # ...
              }
+```
 
 ### Add to `_get_xhist`
 
