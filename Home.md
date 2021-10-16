@@ -2,6 +2,7 @@ Welcome to the bdata wiki! This documentation covers the usage and functionality
 
 * [Installation and first startup](https://github.com/dfujim/bfit/wiki/Installation-and-first-startup) (notes from [bfit])
 * [Asymmetry calculation details](https://github.com/dfujim/bfit/wiki/Asymmetry-calculation) ([bfit] wiki)
+* [Developer notes](https://github.com/dfujim/bdata/wiki/Developer-notes)
 
 ### Objects References
 * [`bdata`] [object]: access β-NMR and β-NQR [MUD] files
