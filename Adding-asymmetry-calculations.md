@@ -18,9 +18,24 @@ Presumably if you're adding the new asymmetry command `awesome_asym_calculation`
                 'at'                    :'alpha_tagged',
 
                 # add yours here, preferably in alphabetical order
+                'aac'                   :'awesome_asym_calculation',                
                 'awe'                   :'awesome_asym_calculation',
-                'aac'                   :'awesome_asym_calculation',
-
+                
                 # etc ...
              }
 ```
+
+### Add private functions to help with the calculation
+
+* Some helper functions exist already, these are all prefixed with a single underscore. 
+* Please keep function definitions in alphabetical order. 
+* If your new calculation type uses an equation of the format `(F-B) / (F+B)`, then use the `_get_asym_simple` function to do this. Or, if its a TI run mode, use `_correct_baseline_simple` to ensure that baseline corrections are implemented. See some of the other helper functions as examples. 
+
+### Add your calculation type to `asym`
+
+The function `asym` is the main asymmetry calculator, so you'll need to add your option to it. Note that TI and TD run modes are separated so you'll have to add it to each type. 
+
+The return value of `asym` should be a tuple of the format `(x, y, y_error)` in most cases. Please try to keep this consistent. Otherwise, the return value should be a `mdict` object with the format `key: (y, y_error)`. 
+
+
+
