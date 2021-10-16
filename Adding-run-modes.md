@@ -1,4 +1,4 @@
-Edits are largely expected to take place in the [`bdata`](https://github.com/dfujim/bdata/blob/master/bdata/bdata.py) object. 
+Edits will take place solely in the [`bdata`](https://github.com/dfujim/bdata/blob/master/bdata/bdata.py) object. 
 
 ## Tasks when adding a TI run mode 
 
