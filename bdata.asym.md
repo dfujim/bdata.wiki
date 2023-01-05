@@ -52,6 +52,7 @@ For the B-NQR spectrometer we make the substitutions of `F = R` and `B = L` in t
 ### Mode 2 (TD)
                 
 - Automatically removes prebeam bins. 
+- Corrects for a time-independent background. Subtract mean prebeam counts from each detector. 
 - Provides the option of deadtime correction. Set to zero to disable.
 - Rebinning: 
     - returned time is average time over rebin range
@@ -60,7 +61,6 @@ For the B-NQR spectrometer we make the substitutions of `F = R` and `B = L` in t
 ### `2e` Mode
 
 - Prebeam bin removal. 
-- Corrects for a time-independent background. Subtract mean prebeam counts from each detector. 
 - Postbeam bin removal. Assumes beamoff time is 0. 
 - Splits saved 1D histograms into 2D.
 - Deadtime corrections are not yet available for this mode. 
