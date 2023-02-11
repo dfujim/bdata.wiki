@@ -3,7 +3,7 @@ This function controls how the asymmetry is calculated. [[source](https://github
 ## Function signature
 
 ```python
-asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_repair_options='')
+asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_repair_options='', slr_bkgd_corr=True, slr_rm_prebeam=True)
 ```
 
 ## Usage description
@@ -17,6 +17,8 @@ asym(option="", omit="", rebin=1, hist_select='', nbm=False, deadtime=0, scan_re
 | `nbm` | boolean | If True, use neutral beam monitors in calculations. |
 | `deadtime` | float | Detector deadtime used to correct counter values (s) |
 | [`scan_repair_options`] | string | Dictates treatment options for scans. Deliminate options with `:`. |
+| `slr_bkgd_corr` | bool | If true, apply background correction. SLR only. |
+| `slr_rm_prebeam` | bool | If true, return arrays with prebeam bins removed. SLR only. |
 
 ## Asymmetry calculation details
 
