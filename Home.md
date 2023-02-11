@@ -11,6 +11,7 @@ Welcome to the bdata wiki! This documentation covers the usage and functionality
 * [`life`](life) [[`mdict`] object]: dictionary of probe lifetimes. 
 * [`containers`](https://github.com/dfujim/bdata/wiki/containers) [module]: specially defined [`mdict`] objects with set function. 
 * [`exceptions`](https://github.com/dfujim/bdata/wiki/exceptions) [module]: custom exceptions and warnings for common issues 
+* [`asym_fns`](https://github.com/dfujim/bdata/wiki/asymmetry_functions) [module]: functions for calculating asymmetries and errors
 
 [bfit]: https://github.com/dfujim/bfit
 [MUD]: https://cmms.triumf.ca/mud/
